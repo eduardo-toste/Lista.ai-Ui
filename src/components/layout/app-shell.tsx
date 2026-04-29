@@ -1,6 +1,7 @@
 import { Home, Plus, Sparkles } from "lucide-react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { motion } from "framer-motion";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -21,13 +22,11 @@ export function AppShell() {
             className="flex items-center justify-between rounded-full border border-white/65 bg-white/70 px-4 py-3 shadow-soft backdrop-blur-xl"
           >
             <Link to="/" className="flex items-center gap-3">
-              <div className="flex size-11 items-center justify-center rounded-full bg-sage-700 text-cream-50">
-                <span className="font-display text-lg">L</span>
+              <div className="flex size-11 items-center justify-center rounded-full bg-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_12px_30px_rgba(80,101,72,0.14)]">
+                <BrandMark className="size-8" compact />
               </div>
               <div>
-                <p className="font-display text-xl leading-none text-ink-900">
-                  Lista.ai
-                </p>
+                <p className="font-display text-xl leading-none text-ink-900">Lista.ai</p>
                 <p className="text-xs text-ink-500">compras mais inteligentes</p>
               </div>
             </Link>
