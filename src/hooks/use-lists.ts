@@ -6,6 +6,7 @@ import type {
   CreateListRequest,
   CreateParticipantInput,
   CreateSmartListRequest,
+  ShoppingList,
   UpdateItemRequest,
   UpdateParticipantRequest,
 } from "@/types/list";
@@ -121,10 +122,36 @@ export function useTogglePurchaseMutation(
   itemId: ApiId | string,
 ) {
   const invalidate = useInvalidateLists();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (purchased: boolean) =>
       listsApi.purchaseItem(listId, itemId, { purchased }),
+    onMutate: async (purchased) => {
+      await queryClient.cancelQueries({ queryKey: listKeys.detail(listId) });
+
+      const previousList = queryClient.getQueryData<ShoppingList>(
+        listKeys.detail(listId),
+      );
+
+      queryClient.setQueryData<ShoppingList>(listKeys.detail(listId), (current) => {
+        if (!current) return current;
+
+        return {
+          ...current,
+          items: current.items.map((item) =>
+            item.id === itemId ? { ...item, purchased } : item,
+          ),
+        };
+      });
+
+      return { previousList };
+    },
+    onError: (_error, _purchased, context) => {
+      if (context?.previousList) {
+        queryClient.setQueryData(listKeys.detail(listId), context.previousList);
+      }
+    },
     onSuccess: async () => {
       await invalidate(listId);
     },

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import {
   Plus,
   Trash2,
@@ -56,6 +57,18 @@ export function ListDetailPage() {
       100,
     );
   }, [listQuery.data]);
+
+  const sortedItems = useMemo(() => {
+    const items = listQuery.data?.items ?? [];
+
+    return [...items].sort((left, right) => {
+      if (left.purchased === right.purchased) {
+        return left.id - right.id;
+      }
+
+      return Number(left.purchased) - Number(right.purchased);
+    });
+  }, [listQuery.data?.items]);
 
   useEffect(() => {
     if (listQuery.data?.name) {
@@ -162,17 +175,22 @@ export function ListDetailPage() {
             </div>
           </div>
 
-          <div className="space-y-4">
-            {list.items.length > 0 ? (
-              list.items.map((item) => (
-                <ListItemRow key={item.id} listId={list.id} item={item} />
+          <motion.div layout className="space-y-4">
+            {sortedItems.length > 0 ? (
+              sortedItems.map((item, index) => (
+                <ListItemRow
+                  key={item.id}
+                  listId={list.id}
+                  item={item}
+                  priorityIndex={index}
+                />
               ))
             ) : (
               <div className="rounded-[1.8rem] border border-dashed border-paper-300 bg-paper-50/60 p-6 text-sm text-ink-600">
                 Nenhum item ainda. Adicione os primeiros produtos logo abaixo.
               </div>
             )}
-          </div>
+          </motion.div>
 
           <div className="mt-6 rounded-[1.8rem] border border-paper-200 bg-paper-50/80 p-4">
             <p className="mb-3 text-sm font-semibold text-ink-900">

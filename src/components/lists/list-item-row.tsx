@@ -16,9 +16,10 @@ const itemUnits: ItemUnit[] = ["UN", "KG", "G", "L", "ML", "BOX", "PACK"];
 interface ListItemRowProps {
   listId: ApiId | string;
   item: ListItem;
+  priorityIndex: number;
 }
 
-export function ListItemRow({ listId, item }: ListItemRowProps) {
+export function ListItemRow({ listId, item, priorityIndex }: ListItemRowProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState({
     name: item.name,
@@ -42,6 +43,15 @@ export function ListItemRow({ listId, item }: ListItemRowProps) {
   return (
     <motion.div
       layout
+      transition={{
+        layout: {
+          type: "spring",
+          stiffness: 520,
+          damping: 38,
+          mass: 0.7,
+          delay: priorityIndex * 0.012,
+        },
+      }}
       className={cn(
         "rounded-[1.8rem] border p-4 transition",
         item.purchased
