@@ -3,6 +3,14 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  server: {
+    host: true,
+    allowedHosts: ["eduardos-macbook-air.local"],
+  },
+  preview: {
+    host: true,
+    allowedHosts: ["eduardos-macbook-air.local"],
+  },
   resolve: {
     alias: {
       "@": "/src",
