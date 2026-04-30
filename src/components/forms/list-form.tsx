@@ -5,6 +5,7 @@ import { Plus, Trash2, Users2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { PhoneInput } from "@/components/ui/phone-input";
 import { Textarea } from "@/components/ui/textarea";
 import type { ItemUnit } from "@/types/list";
 
@@ -136,7 +137,7 @@ export function ManualListForm({ onSubmit, loading }: ManualListFormProps) {
                   placeholder={`Participante ${index + 1}`}
                   {...form.register(`participants.${index}.name`)}
                 />
-                <Input
+                <PhoneInput
                   inputMode="numeric"
                   placeholder="Telefone com DDD"
                   {...form.register(`participants.${index}.phoneNumber`)}
@@ -323,7 +324,7 @@ export function SmartListForm({ onSubmit, loading }: SmartListFormProps) {
                       placeholder={`Participante ${index + 1}`}
                       {...form.register(`participants.${index}.name`)}
                     />
-                    <Input
+                    <PhoneInput
                       inputMode="numeric"
                       placeholder="Telefone com DDD"
                       {...form.register(`participants.${index}.phoneNumber`)}

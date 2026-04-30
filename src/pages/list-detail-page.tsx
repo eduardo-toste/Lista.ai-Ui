@@ -7,6 +7,7 @@ import { ParticipantRow } from "@/components/lists/participant-row";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { PhoneInput } from "@/components/ui/phone-input";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { StateMessage } from "@/components/ui/state-message";
 import {
@@ -317,7 +318,7 @@ export function ListDetailPage() {
                       }))
                     }
                   />
-                  <Input
+                  <PhoneInput
                     inputMode="numeric"
                     placeholder="Telefone com DDD"
                     value={newParticipant.phoneNumber}

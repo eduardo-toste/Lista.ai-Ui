@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Pencil, Save, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PhoneInput } from "@/components/ui/phone-input";
 import {
   useDeleteParticipantMutation,
   useUpdateParticipantMutation,
@@ -40,7 +41,7 @@ export function ParticipantRow({ listId, participant }: ParticipantRowProps) {
               setDraft((current) => ({ ...current, name: event.target.value }))
             }
           />
-          <Input
+          <PhoneInput
             inputMode="numeric"
             value={draft.phoneNumber}
             onChange={(event) =>
