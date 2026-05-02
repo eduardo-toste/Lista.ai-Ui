@@ -181,7 +181,3 @@ npm run preview
 - incluir estados de erro mais específicos por operação
 - evoluir acessibilidade dos fluxos interativos
 - adicionar observabilidade de falhas em integração com backend
-
-## Licença
-
-Uso interno do projeto **Lista.ai**.
